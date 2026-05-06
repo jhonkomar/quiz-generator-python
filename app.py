@@ -1,4 +1,5 @@
 import streamlit as st
+from pdf_reader import extract_text
 
 if "page" not in st.session_state:
     st.session_state.page = 'upload'
