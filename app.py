@@ -1,6 +1,7 @@
 import streamlit as st
 from pdf_reader import extract_text
 from ai import generate_soal
+st.set_page_config(layout="wide")
 
 if "page" not in st.session_state:
     st.session_state.page = 'upload'
@@ -53,6 +54,14 @@ elif st.session_state.page == 'quiz':
     nomor = soal_sekarang['nomor']
     teks_soal = soal_sekarang['soal']
     pilihan = soal_sekarang.get('pilihan', None)
+    st.write("**Navigasi Soal:**")
+    cols = st.columns(15,gap='small')  
+    for i, soal in enumerate(st.session_state.soal):
+        col_index = i % 10  
+        with cols[col_index]:
+            if st.button(str(soal["nomor"]), key=f"nav_{i}"):
+                st.session_state.soal_aktif = i
+                st.rerun()
     kiri, kanan = st.columns([3, 1])
     with kiri:
         st.write(f"Soal {nomor} dari {total_soal}")
@@ -66,7 +75,7 @@ elif st.session_state.page == 'quiz':
                 st.session_state.jawaban[nomor] = jawaban_user[0]  
         else:
             jawaban_bs = st.radio("Pilih jawaban:", ["Benar", "Salah"], key=f"soal_{nomor}",index=None)
-            
+
             if jawaban_bs:
                 st.session_state.jawaban[nomor] = jawaban_bs
 
