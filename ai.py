@@ -24,6 +24,12 @@ def generate_soal(materi, jumlah_soal, mode):
         )
         result = response.json()
         raw = result["choices"][0]["message"]["content"]
+        raw = raw.strip()
+        if raw.startswith("```"):
+            raw = raw.split("\n", 1)[1]  
+        if raw.endswith("```"):
+            raw = raw.rsplit("\n", 1)[0]  
+        print(result)
         return json.loads(raw)
     
     except requests.exceptions.RequestException as e:
