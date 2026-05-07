@@ -117,3 +117,45 @@ elif st.session_state.page == 'quiz':
 
 elif st.session_state.page == 'pembahasan':
     st.header('Halaman Pembahasan🔎')
+    jawaban_benar = 0
+    jawaban_salah = 0
+    total_soal = len(st.session_state.soal)
+    for item in st.session_state.soal:
+         nm = item['nomor'] 
+         kj = item['jawaban']
+         koreksi = st.session_state.jawaban.get(nm,None)
+         if koreksi == kj:
+           jawaban_benar += 1
+         else:
+             jawaban_salah += 1
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Total Soal", total_soal)
+    col2.metric("Benar", jawaban_benar)
+    col3.metric("Salah", jawaban_salah)
+    
+    for item in st.session_state.soal:
+         nomor = item ['nomor']
+         teks_soal = item['soal']
+         jawaban_user = st.session_state.jawaban.get(nomor,None)
+         if jawaban_user == None:
+             jawaban_user = 'kamu tidak mengisi jawaban'
+         kunci_jawaban = item ['jawaban']
+         pembahasan = item ['pembahasan']
+         pilihan = item.get('pilihan', None)
+         if pilihan:
+             with st.expander(f"Soal {nomor}{'✅' if jawaban_user==kunci_jawaban else '❌'}", expanded=False):
+                    st.write(teks_soal,'\n')
+                    for key,val in pilihan.items():
+                        st.write(f"{key}. {val}")
+                    st.write('\n')
+                    st.write(f"Jawaban kamu: {jawaban_user}\n")
+                    st.write(f"Kunci: {kunci_jawaban}\n")
+                    st.write("pembahasan")
+                    st.info(pembahasan)
+
+         else:
+              with st.expander(f"Soal {nomor}{'✅' if jawaban_user==kunci_jawaban else '❌'}", expanded=False):
+                    st.write(teks_soal,'\n')
+                    st.write(f"Jawaban kamu: {jawaban_user}\n")
+                    st.write(f"Kunci: {kunci_jawaban}\n")
+                    st.write(f"Pembahasan:\n{pembahasan}")
