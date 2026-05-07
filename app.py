@@ -1,6 +1,7 @@
 import streamlit as st
 from pdf_reader import extract_text
 from ai import generate_soal
+from pdf_export import generate_pdf
 st.set_page_config(layout="wide")
 
 if "page" not in st.session_state:
@@ -159,3 +160,6 @@ elif st.session_state.page == 'pembahasan':
                     st.write(f"Jawaban kamu: {jawaban_user}\n")
                     st.write(f"Kunci: {kunci_jawaban}\n")
                     st.write(f"Pembahasan:\n{pembahasan}")
+
+    pdf_file = generate_pdf(st.session_state.soal)
+    st.download_button(label="📥 Download PDF",data=pdf_file,file_name="soal_2kolom.pdf",mime="application/pdf")
