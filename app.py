@@ -87,8 +87,13 @@ elif st.session_state.page == 'quiz':
                     st.session_state.soal_aktif -= 1
                     st.rerun()
 
-    with nxt:
+        with nxt:
             if st.button('NEXT >>'):
                 if st.session_state.soal_aktif < total_soal - 1:
                     st.session_state.soal_aktif += 1
                     st.rerun()
+    
+        if st.session_state.soal_aktif == total_soal - 1:
+             if st.button('PEMBAHASAN'):
+                st.session_state.page = 'pembahasan'
+                st.rerun()
