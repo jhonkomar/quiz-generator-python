@@ -15,7 +15,7 @@ if "jawaban" not in st.session_state:
 if "soal_aktif" not in st.session_state:
     st.session_state.soal_aktif = 0  
 
-st.title("📖quizz maker by Jhon Komar📖")
+st.title("📖quizzmake📖")
 st.caption("Generate quiz dari materi yang kamu upload")
 
 if st.session_state.page == 'upload':
@@ -69,13 +69,30 @@ elif st.session_state.page == 'quiz':
     
         if pilihan:
             opsi = [f"{key}. {val}" for key, val in pilihan.items()]
-            jawaban_user = st.radio("Pilih jawaban:", opsi, key=f"soal_{nomor}", index=None)
+            jawaban_lama = st.session_state.jawaban.get(nomor, None)
+            default_index = None
+            if jawaban_lama:
+        
+                for i, op in enumerate(opsi):
+                    if op[0] == jawaban_lama:
+                        default_index = i
+                        break
+    
+            jawaban_user = st.radio("Pilih jawaban:", opsi, key=f"soal_{nomor}",index=default_index)
     
             if jawaban_user:  
                 st.session_state.jawaban[nomor] = jawaban_user[0]  
         else:
-            jawaban_bs = st.radio("Pilih jawaban:", ["Benar", "Salah"], key=f"soal_{nomor}",index=None)
-
+            jawaban_lama = st.session_state.jawaban.get(nomor,None)
+            default_index = None
+            if jawaban_lama == 'Benar':
+                default_index = 0
+            elif jawaban_lama == 'Salah':
+                default_index = 1
+            else:
+                default_index = None
+            jawaban_bs = st.radio("Pilih jawaban:", ["Benar", "Salah"], key=f"soal_{nomor}",index=default_index)
+            
             if jawaban_bs:
                 st.session_state.jawaban[nomor] = jawaban_bs
 
@@ -97,3 +114,6 @@ elif st.session_state.page == 'quiz':
              if st.button('PEMBAHASAN'):
                 st.session_state.page = 'pembahasan'
                 st.rerun()
+
+elif st.session_state.page == 'pembahasan':
+    st.header('Halaman Pembahasan🔎')
