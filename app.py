@@ -80,4 +80,15 @@ elif st.session_state.page == 'quiz':
                 st.session_state.jawaban[nomor] = jawaban_bs
 
     with kanan:
-        st.write("navigasi + prev/next")
+        pr,nxt = st.columns(2)
+        with pr:
+            if st.button('<< PREV'):
+                if st.session_state.soal_aktif > 0:
+                    st.session_state.soal_aktif -= 1
+                    st.rerun()
+
+    with nxt:
+            if st.button('NEXT >>'):
+                if st.session_state.soal_aktif < total_soal - 1:
+                    st.session_state.soal_aktif += 1
+                    st.rerun()
