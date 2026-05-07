@@ -11,6 +11,9 @@ if "soal" not in st.session_state:
 if "jawaban" not in st.session_state:
     st.session_state.jawaban = {}
 
+if "soal_aktif" not in st.session_state:
+    st.session_state.soal_aktif = 0  
+
 st.title("📖quizz maker by Jhon Komar📖")
 st.caption("Generate quiz dari materi yang kamu upload")
 
@@ -43,3 +46,29 @@ if st.session_state.page == 'upload':
 
             st.session_state.page = "quiz"
             st.rerun()
+
+elif st.session_state.page == 'quiz':
+    soal_sekarang = st.session_state.soal[st.session_state.soal_aktif]
+    total_soal = len(st.session_state.soal)
+    nomor = soal_sekarang['nomor']
+    teks_soal = soal_sekarang['soal']
+    pilihan = soal_sekarang.get('pilihan', None)
+    kiri, kanan = st.columns([3, 1])
+    with kiri:
+        st.write(f"Soal {nomor} dari {total_soal}")
+        st.write(teks_soal)
+    
+        if pilihan:
+            opsi = [f"{key}. {val}" for key, val in pilihan.items()]
+            jawaban_user = st.radio("Pilih jawaban:", opsi, key=f"soal_{nomor}", index=None)
+    
+            if jawaban_user:  
+                st.session_state.jawaban[nomor] = jawaban_user[0]  
+        else:
+            jawaban_bs = st.radio("Pilih jawaban:", ["Benar", "Salah"], key=f"soal_{nomor}",index=None)
+            
+            if jawaban_bs:
+                st.session_state.jawaban[nomor] = jawaban_bs
+
+    with kanan:
+        st.write("navigasi + prev/next")
