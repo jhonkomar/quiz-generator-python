@@ -66,3 +66,5 @@ def build_prompt(materi, jumlah_soal, mode):
     format output json soal pilihan ganda: {get_format_pg()}
     format output json soal benar/salah : {get_format_bs()}
     """
+
+

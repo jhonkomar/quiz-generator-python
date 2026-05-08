@@ -163,3 +163,4 @@ elif st.session_state.page == 'pembahasan':
 
     pdf_file = generate_pdf(st.session_state.soal)
     st.download_button(label="📥 Download PDF",data=pdf_file,file_name="soal_2kolom.pdf",mime="application/pdf")
+

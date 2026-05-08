@@ -36,3 +36,11 @@ def generate_soal(materi, jumlah_soal, mode):
         raise Exception(f"Gagal konek ke API: {e}")
     except json.JSONDecodeError as e:
         raise Exception(f"AI tidak return JSON yang valid: {e}")
+    
+def detail_token():
+    pass
+
+model = None
+token_usage = None
+cost = None
+
