@@ -5,7 +5,7 @@ Generate soal quiz otomatis dari materi PDF menggunakan AI.
 ## Fitur
 - Upload materi PDF
 - Pilih tipe soal (PG, B/S, Mix)
-- Generate soal otomatis via AI
+- Generate soal otomatis menggunakan openrouter
 - Download hasil sebagai PDF
 
 ## Setup
